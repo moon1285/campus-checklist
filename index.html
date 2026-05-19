@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园打卡指南 - 探索校园美景</title>
+    
+    <!-- 引入活泼字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS变量定义 */
+        :root {
+            --primary-orange: #FF6B35;
+            --secondary-cyan: #4ECDC4;
+            --secondary-green: #95E1D3;
+            --secondary-pink: #FFD6E0;
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --bg-white: #FFFFFF;
+            --bg-light: #F7FAFC;
+            --card-radius: 20px;
+            --btn-radius: 16px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-orange);
+        }
+        /* Hero区 */
+        .hero {
+            margin-top: 60px;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--secondary-cyan) 0%, var(--secondary-green) 50%, var(--secondary-pink) 100%);
+            overflow: hidden;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 40px 24px;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+            animation: bounceIn 1s ease-out;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: rgba(255,255,255,0.95);
+            max-width: 600px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        .hero-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 32px;
+            background: var(--primary-orange);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--btn-radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        .hero-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 20px rgba(255,107,53,0.4); }
+        /* 网格区域 */
+        .spots-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        .spots-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        @media (min-width: 768px) { .spots-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .spots-grid { grid-template-columns: repeat(3, 1fr); } }
+        /* 卡片样式 */
+        .spot-card {
+            background: var(--bg-white);
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .spot-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: var(--shadow-lg); }
+        .card-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        .spot-1 .card-placeholder { background: linear-gradient(135deg, #FF6B35, #FF8C5A); }
+        .spot-2 .card-placeholder { background: linear-gradient(135deg, #4ECDC4, #6EE7DE); }
+        .spot-3 .card-placeholder { background: linear-gradient(135deg, #95E1D3, #B5F1E3); }
+        .spot-4 .card-placeholder { background: linear-gradient(135deg, #FFD6E0, #FFB6C6); }
+        .spot-5 .card-placeholder { background: linear-gradient(135deg, #FFEAA7, #FFF3C7); }
+        .spot-6 .card-placeholder { background: linear-gradient(135deg, #A29BFE, #C2BDFF); }
+        .card-content { padding: 24px; }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .card-icon { font-size: 1.8rem; }
+        .card-title { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); }
+        .card-desc { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+        .card-tag {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .spot-1 .card-tag { background: #FFF0E8; color: var(--primary-orange); }
+        .spot-2 .card-tag { background: #E5F8F6; color: var(--secondary-cyan); }
+        .spot-3 .card-tag { background: #EDFCF7; color: #5AB89A; }
+        .spot-4 .card-tag { background: #FFF0F4; color: #E87A9A; }
+        .spot-5 .card-tag { background: #FFF9E6; color: #D4A800; }
+        .spot-6 .card-tag { background: #F0EFFC; color: #7B73D4; }
+        /* 页脚 */
+        .footer { background: var(--text-dark); padding: 40px 24px; text-align: center; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; }
+        .footer-link { color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--transition); font-size: 0.95rem; }
+        .footer-link:hover { color: var(--primary-orange); }
+        .footer-copyright { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+        /* 动画 */
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo"><span>🏫</span><span>校园打卡指南</span></div>
+        </div>
+    </nav>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">校园打卡指南</h1>
+            <p class="hero-subtitle">发现校园里的每一处精彩，记录青春最美的瞬间</p>
+            <a href="#spots" class="hero-btn">开始探索 →</a>
+        </div>
+    </section>
+    <section id="spots" class="spots-section">
+        <h2 class="section-title">✨ 六大打卡点</h2>
+        <p class="section-subtitle">每一个角落都藏着专属的校园故事</p>
+        <div class="spots-grid">
+            <article class="spot-card spot-1 fade-in">
+                <div class="card-image"><div class="card-placeholder">🚪</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">🚪</span><h3 class="card-title">学校大门</h3></div>
+                    <p class="card-desc">梦想开始的地方，标志性建筑承载着无数学子的青春记忆。</p>
+                    <span class="card-tag">必打卡地标</span>
+                </div>
+            </article>
+            <article class="spot-card spot-2 fade-in">
+                <div class="card-image"><div class="card-placeholder">📚</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">📚</span><h3 class="card-title">图书馆</h3></div>
+                    <p class="card-desc">知识的殿堂，安静的阅读氛围，落地窗外的美景，学霸的秘密基地。</p>
+                    <span class="card-tag">学霸圣地</span>
+                </div>
+            </article>
+            <article class="spot-card spot-3 fade-in">
+                <div class="card-image"><div class="card-placeholder">🏃</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">🏃</span><h3 class="card-title">操场跑道</h3></div>
+                    <p class="card-desc">红色塑胶跑道上，奔跑的身影是青春最靓的底色。</p>
+                    <span class="card-tag">运动达人</span>
+                </div>
+            </article>
+            <article class="spot-card spot-4 fade-in">
+                <div class="card-image"><div class="card-placeholder">🍜</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">🍜</span><h3 class="card-title">食堂美食区</h3></div>
+                    <p class="card-desc">窗口飘来的香气，下课铃后的百米冲刺，是最幸福的校园味道。</p>
+                    <span class="card-tag">吃货天堂</span>
+                </div>
+            </article>
+            <article class="spot-card spot-5 fade-in">
+                <div class="card-image"><div class="card-placeholder">🌸</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">🌸</span><h3 class="card-title">樱花大道</h3></div>
+                    <p class="card-desc">每年三月樱花盛开，花瓣飘落时的浪漫场景，是校园里最美的邂逅。</p>
+                    <span class="card-tag">网红打卡</span>
+                </div>
+            </article>
+            <article class="spot-card spot-6 fade-in">
+                <div class="card-image"><div class="card-placeholder">🌅</div></div>
+                <div class="card-content">
+                    <div class="card-header"><span class="card-icon">🌅</span><h3 class="card-title">教学楼天台</h3></div>
+                    <p class="card-desc">电视剧同款天台！看日落看星空，课间十分钟的小确幸。</p>
+                    <span class="card-tag">文艺青年</span>
+                </div>
+            </article>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://github.com" target="_blank" class="footer-link">📂 GitHub</a>
+            <a href="#" class="footer-link">💡 关于我们</a>
+        </div>
+        <p class="footer-copyright">© 2024 校园打卡指南 - Made with ❤️</p>
+    </footer>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));t&&window.scrollTo({top:t.offsetTop-80,behavior:'smooth'})})});
+        const e=document.querySelectorAll('.fade-in'),
+        t=()=>{e.forEach(t=>{const o=t.getBoundingClientRect().top;window.innerHeight;o<window.innerHeight-100&&t.classList.add('visible')})};
+        window.addEventListener('scroll',t),window.addEventListener('load',t);
+    </script>
+</body>
+</html>
